@@ -122,8 +122,11 @@ async function mount(host){
   camera.position.set(0, 0, H * 4.4); camera.lookAt(0, 0, 0);
 
   // ring of text: an open cylinder, so the far side reads mirrored through the arm
-  const ring = new THREE.Mesh(new THREE.CylinderGeometry(H * .62, H * .62, H * .1, 160, 1, true),
-    new THREE.MeshBasicMaterial({map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false, opacity: 0}));
+  // two passes: the far half (inner faces) draws before the arm, the near half (outer faces) after it, so the arm sits inside the ring
+  const ringGeo = new THREE.CylinderGeometry(H * .62, H * .62, H * .1, 160, 1, true);
+  const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({map: tex, transparent: true, side: THREE.BackSide, depthWrite: false, opacity: 0}));
+  const ringFront = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({map: tex, transparent: true, side: THREE.FrontSide, depthWrite: false, depthTest: false, opacity: 0}));
+  ring.renderOrder = -1; ringFront.renderOrder = 5; ring.add(ringFront);
   ring.rotation.set(.18, 0, -.1); scene.add(ring);
 
 
@@ -153,7 +156,7 @@ async function mount(host){
     rig.rotation.x = lerp(a.tilt, b.tilt, u);
     rig.scale.setScalar(lerp(a.s, b.s, u));
     rig.position.set(lerp(a.x, b.x, u) * H, lerp(a.y, b.y, u) * H, 0);
-    const rg = lerp(a.ring, b.ring, u); ring.material.opacity = rg * .85; ring.visible = ring.material.opacity > .01;
+    const rg = lerp(a.ring, b.ring, u); ring.material.opacity = ringFront.material.opacity = rg * .85; ring.visible = ring.material.opacity > .01;
     ring.rotation.y = -f * .9 - (reduce.matches ? 0 : now * .00035);   // the halo drifts on its own
     heat.uHeat.value = lerp(a.heat, b.heat, u);
     const xr = lerp(a.xray, b.xray, u); heat.uXray.value = xr; nerveMat.uniforms.uOn.value = xr; nerves.visible = xr > .01;
