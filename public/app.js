@@ -55,7 +55,7 @@ function render(name,updateURL=true){
  scrollTo({top:0,behavior:'instant'});
  observer=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.target.classList.toggle('in-view',entry.isIntersecting));},{threshold:.12});
  main.querySelectorAll('.word-reveal,.image-title,.cinema-vision h2,.signal-vision h2,.object-story-copy').forEach(el=>observer.observe(el));
- if(name==='minimal'){dock.hidden=true;restore.hidden=false;}
+ if(name==='minimal'){dock.hidden=true;restore.hidden=true;}
  setupReferenceInteractions();
  onScroll();
 }
@@ -70,9 +70,6 @@ restore.addEventListener('click',()=>{dock.hidden=false;restore.hidden=true;butt
 function onScroll(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{
  scheduled=false;const max=document.documentElement.scrollHeight-innerHeight;
  document.querySelector('.scroll-progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;
- const hero=main.querySelector('section'), height=hero?.offsetHeight||innerHeight;
- const p=Math.min(1,Math.max(0,scrollY/height));
- main.style.setProperty('--scroll',p);
  if(!reduced.matches){main.querySelector('.editorial-stage img,.cinema-hero>img,.signal-art>img,.object-showcase>img')?.style.setProperty('translate',`0 ${scrollY*.075}px`);}
  updateReferenceScroll();
  main.querySelector('.site-header')?.classList.toggle('scrolled',scrollY>40);
