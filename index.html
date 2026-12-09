@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syne — Landing page studies</title>
+<meta name="description" content="Explore landing-page design foundations for Syne. Robotics for real-world work.">
+<link rel="preload" href="/assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/reference-designs.css?v=2">
+<link rel="stylesheet" href="/minimal-design.css?v=33">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+<main id="main" tabindex="-1"></main>
+<aside class="review-dock" aria-label="Design direction switcher">
+ <div class="review-heading"><span class="review-brand">Syne</span><span>Design study</span></div>
+ <div class="direction-tabs" role="tablist" aria-label="Landing page designs">
+  <button role="tab" id="tab-minimal" data-design="minimal" aria-controls="main">Minimal</button>
+  <button role="tab" id="tab-opsis" data-design="opsis" aria-controls="main">Opsis</button>
+  <button role="tab" id="tab-rivet" data-design="rivet" aria-controls="main">Rivet</button>
+  <button role="tab" id="tab-editorial" data-design="editorial" aria-controls="main">Editorial</button>
+  <button role="tab" id="tab-afterhours" data-design="afterhours" aria-controls="main">After hours</button>
+  <button role="tab" id="tab-signal" data-design="signal" aria-controls="main">Signal</button>
+  <button role="tab" id="tab-object" data-design="object" aria-controls="main">Object</button>
+ </div>
+ <span class="direction-description" id="direction-description">Space, type & material</span>
+ <button class="hide-dock" aria-label="Minimize design switcher" title="Minimize switcher"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</aside>
+<button class="restore-dock" hidden>Compare designs</button>
+<div class="sr-only" role="status" id="announcement"></div>
+<script src="/reference-designs.js?v=31"></script>
+<script src="/minimal-design.js?v=32"></script>
+<script src="/app.js?v=31"></script>
+<script type="module" src="/src/minimal-arm.js"></script>
+</body></html>
